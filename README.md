@@ -33,7 +33,7 @@ Setiap benda di meja membuka satu bagian CV.
   <tr>
     <td width="50%" valign="top">
       <img src="readme/proyek.jpg" alt="Bagian Side project dengan robot TV dan remotenya">
-      <p><b>Robot TV: Side project</b><br>Ganti salurannya dengan remote, atau tekan angka 1 sampai 6 di keyboard.</p>
+      <p><b>Robot TV: Side project</b><br>Ganti salurannya dengan remote, atau tekan angka 1 sampai 7 di keyboard.</p>
     </td>
     <td width="50%" valign="top">
       <img src="readme/kontak.jpg" alt="Bagian Kontak dengan surat isian">

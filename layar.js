@@ -25,6 +25,13 @@
     const BELANJA = [['Kopi susu', 18000], ['Roti bakar', 15000], ['Es teh', 8000], ['Nasi goreng', 25000]];
     const TUJUAN = [[74, 146, 'Jakarta'], [206, 160, 'Yogyakarta'], [330, 138, 'Bali']];
     const adegan = {
+      aset: { latar: C.pink, main(n, u, t) { // laptop berpindah tangan, papan di atasnya mencatat siapa yang memegang
+        const ORANG = [['Andi', 70, C.biru], ['Rina', 200, C.kuning], ['Dimas', 330, C.merah]], dari = ORANG[(n + 2) % 3], ke = ORANG[n % 3], p = halus((u - .1) / .8), tiba = p >= 1, l = tiba ? Math.sin(jepit((u - .9) / .3) * Math.PI) * 7 : 0;
+        x.fillStyle = C.kuning; x.fillRect(-9, 206, 420, 60); garis([[-9, 206], [409, 206]]);
+        ORANG.forEach(o => { const [s, a, w] = o, pegang = o === ke && tiba, y = pegang ? -l : 0; x.beginPath(); x.roundRect(a - 32, 128 + y, 64, 90, [24, 24, 0, 0]); isi(w); bulat(a, 104 + y, 20, C.putih); bulat(a - 7, 102 + y, 2.6, K, 0); bulat(a + 7, 102 + y, 2.6, K, 0); x.beginPath(); if (pegang) x.arc(a, 107 + y, 7, .2, 2.94); else { x.moveTo(a - 5, 112); x.lineTo(a + 5, 112); } x.lineWidth = 3; x.strokeStyle = K; x.stroke(); kotak(a - 30, 194, 60, 22, C.putih, 5, 3); teks(s, a, 206, 14, K, 'center', 900); });
+        di(dari[1] + (ke[1] - dari[1]) * p, 158 - Math.sin(p * Math.PI) * 34 - l, 1, Math.sin(p * Math.PI) * .12, () => { kotak(-29, -22, 58, 38, K, 5); kotak(-22, -16, 44, 26, C.langit, 2, 0); [0, 1, 2, 4, 6, 8].forEach(i => { x.fillStyle = K; x.fillRect(-7 + i % 3 * 5, -11 + (i / 3 | 0) * 5, 4, 4); }); kotak(-38, 16, 76, 9, C.putih, 4); });
+        kotak(40, 12, 320, 42, K, 8); teks('Laptop 01', 56, 34, 17, C.kuning, 'left', 900); teks(tiba ? 'Dipegang ' + ke[0] : 'Serah terima' + '.'.repeat(1 + (t * 5 | 0) % 3), tiba ? 322 : 344, 34, 16, C.putih, 'right', 900); if (tiba) { bulat(341, 33, 11 * pegas((u - .9) / .25), C.hijau, 0); if (u > 1) centang(341, 33, 5, C.putih, 3); }
+      } },
       pintu: { latar: C.langit, main(n, u, t) {
         const buka = u < .35 ? halus(u / .35) : u < 1.55 ? 1 : 1 - halus((u - 1.55) / .4), w = [C.kuning, C.pink, C.putih][n % 3];
         kotak(-9, 188, 420, 90, C.biru); kotak(70, 14, 260, 176, C.putih); kotak(80, 52, 240, 138, '#2b3566', 0, 0); bulat(290, 88, 15, C.kuning, 0);

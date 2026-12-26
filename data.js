@@ -35,7 +35,7 @@ window.CV = {
   // Tiga angka terkuat. Pakai angka yang bisa kamu jelaskan saat interview.
   angka: [
     { nilai: "5+ tahun", ket: "pengalaman sebagai developer" },
-    { nilai: "12", ket: "side project web, mobile, dan AI" },
+    { nilai: "13", ket: "side project web, mobile, dan AI" },
     { nilai: "3,92", ket: "IPK, lulus cumlaude" }
   ],
 
@@ -128,11 +128,12 @@ window.CV = {
   ],
 
   // gambar: "undangan", "konveksi", "kasir", "wisata", "jadwal", "gudang", "chatbot", "sawit",
-  //         "server", "bantuan", "dasbor", "peta", "pintu", "uang", "json", atau "listrik".
+  //         "server", "bantuan", "dasbor", "peta", "pintu", "uang", "json", "listrik", atau "aset".
   // Semua yang di bawah ini boleh kosong, dan yang kosong tidak ditampilkan:
   // foto: tangkapan layar aslinya, misalnya ["foto/kasir-1.png", "foto/kasir-2.png"]. Simpan filenya di folder "foto".
   // hasil: siapa yang memakai atau apa manfaatnya.  link: alamat demo.  kode: alamat GitHub.
   proyek: [
+    { nama: "AssetFlow", gambar: "aset", ket: "Aplikasi untuk mencatat aset kantor, dari serah terima ke karyawan sampai kembali. Akun demonya sudah terisi, tinggal klik Sign in.", teknologi: "Next.js, TypeScript, Supabase, PostgreSQL", foto: ["foto/aset-1.jpg", "foto/aset-2.jpg", "foto/aset-3.jpg"], hasil: "", link: "assetflow-parli.vercel.app", kode: "github.com/parliyanto/asset" },
     { nama: "Centro Automatic Door", gambar: "pintu", ket: "Website perusahaan pintu otomatis, dengan peragaan produk interaktif dan mode gelap.", teknologi: "Next.js, TypeScript, Framer Motion", foto: ["foto/centro-1.jpg", "foto/centro-2.jpg", "foto/centro-3.jpg"], hasil: "", link: "centro-auto.vercel.app", kode: "github.com/parliyanto/centro-auto" },
     { nama: "Manajemen Aset Gudang", gambar: "gudang", ket: "Sistem untuk mengelola aset di warehouse, lengkap dengan barcode, export CSV, dan hak akses pengguna.", teknologi: "Vue.js, Golang, MySQL", foto: ["foto/gudang-1.jpg", "foto/gudang-2.jpg", "foto/gudang-3.jpg"], hasil: "", link: "", kode: "github.com/parliyanto/warehouse-system" },
     { nama: "Website Konveksi", gambar: "konveksi", ket: "Landing page untuk usaha konveksi.", teknologi: "Next.js, Tailwind CSS, Framer Motion", foto: ["foto/konveksi-1.jpg", "foto/konveksi-2.jpg"], hasil: "", link: "landing-page-konveksi-website.vercel.app", kode: "github.com/parliyanto/Web-Konveksi-" },

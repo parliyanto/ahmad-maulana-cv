@@ -439,7 +439,7 @@ footer{position:relative;z-index:2;background:var(--ink);color:#fff;padding:24px
  .pilihan{flex-wrap:nowrap;overflow-x:auto;padding:12px 16px}.pilihan button{flex:none}
  .kartu svg,.mainkan{display:block}.gbr{border-bottom:var(--b)}.petunjuk .lap{display:none}.petunjuk .hp{display:inline}
  .papanJ{margin-top:-24px}.badanJ{padding:0 6px 6px}.ruteJ{padding:9px 8px;gap:10px}.tahunJ{font-size:20px}.posisiJ{font-size:15px}
- #remote{margin-bottom:26px}.atasR .asliR{display:none!important}.sinyal{display:none}.tutsR{display:grid;grid-template-columns:1fr 1fr;gap:9px 8px}#remote .tutsR button{display:flex;align-items:center;gap:9px;height:auto;min-height:48px;padding:5px 8px;text-align:left;font-size:14px}.tutsR b{flex:none;font-size:18px}
+ #remote{margin-bottom:26px}.atasR .asliR{display:none!important}.sinyal{display:none}.tutsR{display:grid;grid-template-columns:1fr 1fr;gap:9px 8px}#remote .tutsR button{display:flex;align-items:center;gap:9px;height:auto;min-height:48px;padding:5px 8px;text-align:left;font-size:14px}.tutsR b{flex:none;font-size:18px}#remote .tutsR button:last-child:nth-child(odd){grid-column:1/-1}
  .surat{padding:20px 16px}.prangko{width:64px;height:75px;right:12px;top:-30px;outline-width:5px;box-shadow:0 0 0 8px var(--ink)}.capPos{width:124px;right:4px;top:0}.surat h3{padding-right:84px}.maksud{padding-right:0}.tulisan{font-size:18px}.kirim .btn{flex:1 0 auto;justify-content:center;padding:0 14px;font-size:16px}
  #label a{font-size:13px;padding:3px 7px;border-width:2px}
  .tautP{gap:10px}.tautP .btn{flex:1 0 auto;justify-content:center;padding:0 10px;font-size:15px}.jendelaF button{padding:0 11px;font-size:15px}
