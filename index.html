@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CV interaktif 3D</title>
+<meta name="claude:search" content="Halaman CV / resume interaktif bergaya neubrutalism berupa perjalanan 3D. Dibuka dengan tombol merah 3D bertutup kaca yang katanya tidak boleh ditekan. Saat di-scroll, kamera terbang di atas meja kerja: koper terbuka, tombol keyboard beterbangan, layar robot komputer menampilkan proyek, topi wisuda dilempar, amplop terbuka. Kartu ID bertali dengan wajah kartun bisa ditarik dan dibalik. Robotnya bisa ditanya tentang isi CV. Warna kuning, pink, merah, biru dengan garis hitam tebal. Portfolio website, online CV, scrollytelling.">
+<!-- Pratinjau saat link dikirim lewat WhatsApp, LinkedIn, atau email. Kalau alamatnya pindah, ganti juga dua alamat di bawah ini. -->
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Jangan buka link ini.">
+<meta property="og:description" content="Kecuali Anda sedang mencari Fullstack Developer. CV interaktif Ahmad Maulana Parliyanto.">
+<meta property="og:url" content="https://ahmad-maulana-cv.vercel.app/">
+<meta property="og:image" content="https://ahmad-maulana-cv.vercel.app/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 4h28v24H2z' fill='%23ff9be0' stroke='%23111' stroke-width='3'/%3E%3Cpath d='M7 9h18v14H7z' fill='%23111'/%3E%3Cpath d='M12 12v4M20 12v4' stroke='%23ffc900' stroke-width='3'/%3E%3Cpath d='M12 19q4 3 8 0' fill='none' stroke='%23ffc900' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="muat" role="dialog" aria-label="Layar pembuka" hidden>
+  <div class="isiMuat">
+    <div class="sinar" aria-hidden="true"><i></i><i></i></div><div class="sinar kanan" aria-hidden="true"><i></i><i></i></div>
+    <div class="garis" aria-hidden="true"></div>
+    <div class="ajak"><p class="judul"></p><p class="alasan"></p></div>
+    <div class="meja3d">
+      <div class="awas" aria-hidden="true"></div>
+      <div class="ngintip" aria-hidden="true"></div>
+      <div class="alat" aria-hidden="true"><div class="bayang"></div><div class="muka"></div><div class="sisiB"></div><div class="sisiK"></div><div class="cincin"></div><div class="cakram"></div><div class="kaca"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="awas depan" aria-hidden="true"></div>
+      <p class="bisik" aria-live="polite"></p>
+      <button id="merah" type="button" aria-label="Tombol merah. Tekan untuk membuka CV."></button>
+    </div>
+    <div class="terminal" role="status" hidden><div class="palang" aria-hidden="true"><i></i><i></i><i></i></div><div class="baris-t"></div></div>
+    <div class="garis bawah" aria-hidden="true"></div>
+    <div class="siren" aria-hidden="true"></div><div class="siren kanan" aria-hidden="true"></div>
+  </div>
+  <div class="ubin" aria-hidden="true"></div>
+</div>
+<script src="data.js"></script>
+<script src="wajah.js"></script>
+<script src="logo.js"></script>
+<script src="loader.js"></script>
+<div class="sapu" id="sapuInk"></div><div class="sapu" id="sapu"></div>
+<div class="panggung" id="panggung">
+  <canvas id="meja" aria-label="Meja kerja 3D. Setiap benda menuju satu bagian CV."></canvas>
+  <div id="label"></div>
+</div>
+<nav aria-label="Navigasi utama">
+  <a href="#pengalaman"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M11 9V5h10v4" fill="none"/><path d="M3 9h26v18H3z" fill="#ff5a3c"/><path d="M3 17h26" fill="none"/><path d="M13 14h6v6h-6z" fill="#ffc900"/></g></svg><span>Pengalaman</span></a>
+  <a href="#keahlian"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M2 8h28v17H2z" fill="#fff"/><path d="M6 12h5v4H6zM21 12h5v4h-5z" fill="#ffc900"/><path d="M13.5 12h5v4h-5z" fill="#8fd3ff"/><path d="M9 21h14" fill="none"/></g></svg><span>Keahlian</span></a>
+  <a href="#proyek"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M11 3l5 5 5-5" fill="none"/><path d="M3 8h26v19H3z" fill="#ff9be0"/><path d="M7 12h18v11H7z" fill="#111"/><path d="M12 15.5v3M20 15.5v3" stroke="#ffc900"/></g></svg><span>Proyek</span></a>
+  <a href="#pendidikan"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 15v8q7 5 14 0v-8" fill="#ff5a3c"/><path d="M16 5l14 7-14 7L2 12z" fill="#2f5bff"/><path d="M27 13.5V23" fill="none"/></g></svg><span>Pendidikan</span></a>
+  <a href="#kontak"><svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7h26v19H3z" fill="#fff"/><path d="M3 7l13 11L29 7z" fill="#ffc900"/><circle cx="16" cy="18" r="3" fill="#ff5a3c"/></g></svg><span>Kontak</span></a>
+</nav>
+<main>
+  <header class="babak hero" id="atas" data-c="#ffc900">
+    <div class="intro">
+      <p class="status" data-t="status"></p>
+      <h1 id="nama"></h1>
+      <p class="posisi" data-t="posisi"></p>
+      <ul class="inti" id="inti" aria-label="Teknologi utama"></ul>
+      <p class="ringkasan" data-t="ringkasan"></p>
+      <p class="aksi"><a class="btn utama" id="wa" href="#kontak" target="_blank" rel="noopener">Chat WhatsApp</a><button class="btn" id="pdf" type="button" hidden>Simpan PDF</button></p>
+      <p class="cetak" id="kontakCetak"></p>
+    </div>
+    <div id="gantung" hidden><div class="ayun"><div class="tali" aria-hidden="true"></div>
+      <button id="kartuId" type="button" aria-pressed="false" aria-label="Kartu ID. Tekan untuk membalik dan melihat kode QR WhatsApp."><span class="kait"></span><span class="badan">
+        <span class="mukaId"><span class="fotoId"></span><span class="ketId"><b class="namaId"></b><span class="peranId"></span></span></span>
+        <span class="mukaId belakang"><span class="qr"></span><span class="ketId"><b>Scan aku</b><span>Langsung ke WhatsApp</span></span></span>
+      </span></button></div></div>
+    <div class="angka" id="angka" aria-label="Angka utama"></div>
+  </header>
+  <div class="pita" id="pita" aria-hidden="true"></div>
+  <section class="babak kanan" id="pengalaman" data-c="#ff9be0"><div class="panel"><h2>Pengalaman</h2><div id="isiPengalaman"></div></div></section>
+  <section class="babak" id="keahlian" data-c="#ff5a3c"><div class="panel"><h2>Keahlian</h2><div id="isiKeahlian"></div></div></section>
+  <section class="babak kanan" id="proyek" data-c="#8fd3ff"><div class="panel"><h2>Side project</h2><div id="isiProyek"></div></div></section>
+  <section class="babak" id="pendidikan" data-c="#ffc900"><div class="panel"><h2>Pendidikan</h2><div id="isiPendidikan"></div></div></section>
+  <section class="babak kanan" id="kontak" data-c="#ff9be0"><div class="panel"><h2>Mari bicara</h2><div id="isiSurat"></div><div id="isiKontak"></div></div></section>
+</main>
+<aside id="tanya" aria-label="Tanya robot" hidden>
+  <div class="obrolan" tabindex="-1" role="dialog" aria-label="Tanya jawab dengan robot" hidden>
+    <div class="kepala"><span class="wajahBot" aria-hidden="true"><i></i><i></i><b></b></span><strong>Tanya robot</strong><button class="tutupTanya" type="button">Tutup</button></div>
+    <p class="ucapan" aria-hidden="true"></p><p class="baca" aria-live="polite"></p>
+    <div class="pilihan"></div>
+  </div>
+  <button id="bukaTanya" type="button" aria-label="Tanya robot" aria-expanded="false"><span class="wajahBot" aria-hidden="true"><i></i><i></i><b></b></span>Tanya robot</button>
+</aside>
+<footer><span data-t="nama"></span><span data-t="lokasi"></span><span id="contoh" hidden>Nama, angka, dan riwayat di halaman ini adalah data contoh.</span></footer>
+<script src="app.js"></script>
+<script src="papan.js"></script>
+<script src="tanya.js"></script>
+<script src="layar.js"></script>
+<script src="remote.js"></script>
+<script src="foto.js"></script>
+<script src="surat.js"></script>
+<script src="kartu.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
